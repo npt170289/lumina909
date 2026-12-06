@@ -47,6 +47,24 @@ function getChatCid() {
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
+  /* Micro-icons (Design System §4–§5): inline SVG, stroke currentColor,
+     1 phong cách duy nhất, 3 cỡ — sm 14px (thông tin phụ), md 18px (nội dung),
+     lg 20px (tiêu đề tính năng). Không dùng emoji làm icon giao diện. */
+  var ICONS = {
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    spotlight: '<path d="M12 3v2"/><path d="M8.5 21L12 8l3.5 13"/><path d="M6 21h12"/>',
+    utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'
+  };
+  function icon(name, size) {
+    var cls = "ic" + (size === "sm" ? " ic-sm" : size === "lg" ? " ic-lg" : "");
+    return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + '</svg>';
+  }
   function fmtTime(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return iso;
@@ -65,8 +83,8 @@ function getChatCid() {
           '<div class="brand-sub">GARDEN LOUNGE</div></div>' +
         '</div>' +
         '<div class="header-right">' +
-          '<span class="pill open-pill"><span class="dot"></span><span class="open-label">OPEN&nbsp;</span>17:00 - 03:00</span>' +
-          '<a class="pill tel-pill" href="' + HOTLINE_TEL + '">' + HOTLINE + ' <small>/ Mr Thương</small></a>' +
+          '<span class="pill open-pill">' + icon("clock", "sm") + '<span class="dot"></span><span class="open-label">OPEN&nbsp;</span>17:00 - 03:00</span>' +
+          '<a class="pill tel-pill" href="' + HOTLINE_TEL + '">' + icon("phone", "sm") + HOTLINE + ' <small>/ Mr Thương</small></a>' +
         '</div>' +
       '</div></header>'
     );
@@ -77,7 +95,7 @@ function getChatCid() {
     var hero = el(
       '<section class="wrap"><div class="hero">' +
         '<div>' +
-          '<span class="hero-badge">BEER GARDEN - VIP LOUNGE - HOT DJ &amp; DANCER - PR PRO</span>' +
+          '<span class="hero-badge">' + icon("music", "sm") + ' BEER GARDEN - VIP LOUNGE - HOT DJ &amp; DANCER - PR PRO</span>' +
           '<img class="hero-logo" src="images/hero-logo.jpg" alt="Lumina 909 Garden Lounge Logo">' +
           '<div class="hero-tagline">' +
             '<span class="tag-vn">TỔ HỢP GIẢI TRÍ VỀ ĐÊM ĐẲNG CẤP NHẤT CHỢ QUÁN</span>' +
@@ -87,11 +105,11 @@ function getChatCid() {
           '<p class="hero-desc">Dancer, PR pro. ' +
           '<b>909 Trần Hưng Đạo, P. Chợ Quán</b> - <span class="hl">17:00 tới 03:00</span></p>' +
           '<div class="hero-pills">' +
-            '<span class="pill">LIVE GARDEN</span><span class="pill">BEER TOWER</span><span class="pill">OPEN</span>' +
+            '<span class="pill">' + icon("spotlight", "sm") + 'LIVE GARDEN</span><span class="pill">BEER TOWER</span><span class="pill">OPEN</span>' +
           '</div>' +
           '<div class="hero-actions">' +
-            '<button type="button" class="btn btn-chat" data-open-chat style="padding:12px 18px;font-size:10px;">💬 AI Tư vấn và đặt bàn</button>' +
-            '<a class="btn btn-book" href="#dat-ban" style="padding:12px 20px;font-size:10px;">Đặt bàn VIP</a>' +
+            '<button type="button" class="btn btn-chat" data-open-chat style="padding:12px 18px;font-size:10px;">' + icon("chat") + ' AI Tư vấn và đặt bàn</button>' +
+            '<a class="btn btn-book" href="#dat-ban" style="padding:12px 20px;font-size:10px;">' + icon("calendar") + 'Đặt bàn VIP</a>' +
           '</div>' +
         '</div>' +
         '<div>' +
@@ -103,9 +121,9 @@ function getChatCid() {
             '<div class="photo photo-br"><img src="images/hero-guests.webp" alt="Khach hang 909"></div>' +
           '</div>' +
           '<div class="info-cards">' +
-            '<div class="card info-card"><div class="k">HOTLINE</div><div class="v">' + HOTLINE + '<small>Mr Thương</small></div></div>' +
-            '<div class="card info-card"><div class="k">ADDRESS</div><div class="v">909 Trần Hưng Đạo<small>P. Chợ Quán</small></div></div>' +
-            '<div class="card info-card"><div class="k">OPEN</div><div class="v">17:00 - 03:00<small>Hàng ngày</small></div></div>' +
+            '<div class="card info-card"><div class="k">' + icon("phone", "sm") + 'HOTLINE</div><div class="v">' + HOTLINE + '<small>Mr Thương</small></div></div>' +
+            '<div class="card info-card"><div class="k">' + icon("pin", "sm") + 'ADDRESS</div><div class="v">909 Trần Hưng Đạo<small>P. Chợ Quán</small></div></div>' +
+            '<div class="card info-card"><div class="k">' + icon("clock", "sm") + 'OPEN</div><div class="v">17:00 - 03:00<small>Hàng ngày</small></div></div>' +
           '</div>' +
         '</div>' +
       '</div></section>'
@@ -150,13 +168,13 @@ function getChatCid() {
       '<section class="wrap" id="dat-ban"><div class="booking-card">' +
         '<div class="booking-head">' +
           '<h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">ĐẶT BÀN VIP - <span class="grad-text-offer">Tặng 200 Pi</span> <span class="hot-pill">HOT</span></h2>' +
-          '<div class="booking-hotline">Hotline đặt bàn: <a class="btn tel-btn" href="' + HOTLINE_TEL + '">' + HOTLINE + '</a></div>' +
+          '<div class="booking-hotline">Hotline đặt bàn: <a class="btn tel-btn" href="' + HOTLINE_TEL + '">' + icon("phone") + HOTLINE + '</a></div>' +
         '</div>' +
         '<div class="sec-sub" style="margin:0 0 4px;">VIP BOOKING • 预订贵宾桌</div>' +
         '<div class="booking-cols">' +
           '<div class="card pi-card" id="pi-card"></div>' +
           '<div class="card form-card">' +
-            '<h3>Đặt bàn VIP</h3>' +
+            '<h3>' + icon("calendar") + 'Đặt bàn VIP</h3>' +
             '<form id="booking-form" novalidate>' +
               '<div class="field"><label for="bk-name">Tên quý khách</label>' +
               '<input id="bk-name" name="name" type="text" required autocomplete="name" placeholder="Tên của bạn"></div>' +
@@ -168,7 +186,7 @@ function getChatCid() {
               '<input id="bk-time" name="time" type="datetime-local" required></div>' +
               '<div class="field"><label for="bk-note">Ghi chú</label>' +
               '<input id="bk-note" name="note" type="text" placeholder="Ví dụ: sinh nhật, khu vực ngoài trời..."></div>' +
-              '<button type="submit" class="btn submit-btn" id="bk-submit">Đặt bàn VIP</button>' +
+              '<button type="submit" class="btn submit-btn" id="bk-submit">' + icon("calendar") + 'Đặt bàn VIP</button>' +
             '</form>' +
             '<div id="bk-result"></div>' +
           '</div>' +
@@ -262,7 +280,7 @@ function getChatCid() {
   function renderMenu() {
     var sec = el(
       '<section class="wrap" id="menu"><div class="sec-head">' +
-        '<div><h2>MENU</h2><div class="sec-sub">菜单</div><div class="grad-div"></div></div>' +
+        '<div><h2 style="display:flex;align-items:center;gap:8px;">' + icon("utensils", "lg") + 'MENU</h2><div class="sec-sub">菜单</div><div class="grad-div"></div></div>' +
         '<span class="sec-note" style="display:none;" id="menu-right-label">● BEER TOWER - COCKTAIL 3L - RƯỢU MẠNH</span>' +
       '</div>' +
       '<div class="tabs" id="menu-tabs"></div>' +
@@ -335,7 +353,7 @@ function getChatCid() {
     }).join("");
     return el(
       '<section class="wrap"><div class="sec-head">' +
-        '<div><h2>KHOẢNH KHẮC 909</h2><div class="sec-sub">MOMENTS • 精彩瞬间</div><div class="grad-div"></div></div>' +
+        '<div><h2 style="display:flex;align-items:center;gap:8px;">' + icon("camera", "lg") + 'KHOẢNH KHẮC 909</h2><div class="sec-sub">MOMENTS • 精彩瞬间</div><div class="grad-div"></div></div>' +
       '</div><div class="gallery-grid">' + items + '</div></section>'
     );
   }
@@ -353,16 +371,16 @@ function getChatCid() {
             '<p class="welcome-en">Welcome Companies, Organizations &amp; Individuals to 909 Lumina Garden Lounge! 🌿✨<br>VIP Bar - Lounge in tropical garden vibe, DJ - Dancer on fire at 909 Tran Hung Dao, Cho Quan Ward.<br>Book tonight: Mr Thuong - 0399 035 303 (17:00 - 03:00) 🔥</p>' +
             '<p class="welcome-cn">欢迎各公司、单位及个人光临 909 Lumina Garden Lounge! 🌿✨<br>热带雨林风情的 VIP 酒吧 Lounge，DJ - Dancer 热辣全场，地址：陈兴道909号。<br>今晚订位：Mr Thuong - 0399 035 303 (17:00 - 03:00) 🔥</p>' +
           '</div>' +
-          '<div class="foot-chips"><span class="pill">909 Trần Hưng Đạo, P. Chợ Quán</span><span class="pill">17:00 - 03:00</span></div>' +
+          '<div class="foot-chips"><span class="pill">' + icon("pin", "sm") + '909 Trần Hưng Đạo, P. Chợ Quán</span><span class="pill">' + icon("clock", "sm") + '17:00 - 03:00</span></div>' +
         '</div>' +
         '<div><div class="foot-h">HOTLINE</div>' +
-          '<a class="foot-hotline" href="' + HOTLINE_TEL + '">' + HOTLINE + '</a>' +
+          '<a class="foot-hotline" href="' + HOTLINE_TEL + '">' + icon("phone", "lg") + HOTLINE + '</a>' +
           '<div class="foot-hotline-sub">Mr Thương - Đặt bàn VIP</div>' +
           '<span class="offer-pill grad-tile">TẶNG 200 PI</span>' +
         '</div>' +
         '<div><div class="foot-h">MAP</div>' +
           '<p class="foot-map">909 Trần Hưng Đạo<br>Quận 5 (cũ) - TP.HCM<br>Gần cầu Nguyễn Văn Cừ, gửi xe rộng</p>' +
-          '<a class="btn map-btn" href="' + MAPS_URL + '" target="_blank" rel="noopener noreferrer">Chỉ đường tới Lumina 909 ↗</a>' +
+          '<a class="btn map-btn" href="' + MAPS_URL + '" target="_blank" rel="noopener noreferrer">' + icon("pin") + 'Chỉ đường tới Lumina 909 ↗</a>' +
         '</div>' +
       '</div></div>' +
       '<div class="bottom-bar">© 2026 LUMINA 909 - GARDEN LOUNGE &nbsp;·&nbsp; <a href="privacy.html" style="color:rgba(255,255,255,.65);text-decoration:underline">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html" style="color:rgba(255,255,255,.65);text-decoration:underline">Terms of Service</a></div></footer>'
@@ -419,7 +437,7 @@ function getChatCid() {
     var modal = el(
       '<div class="modal-backdrop" id="chat-modal">' +
         '<div class="modal" role="dialog" aria-label="AI Tư vấn và đặt bàn">' +
-          '<div class="modal-head"><div class="pi-icon" style="width:32px;height:32px;font-size:12px;">💬</div>' +
+          '<div class="modal-head"><div class="pi-icon" style="width:32px;height:32px;font-size:12px;">' + icon("chat") + '</div>' +
           '<span class="t">AI Tư vấn và đặt bàn</span>' +
           '<button type="button" class="modal-close" id="chat-close" aria-label="Đóng">✕</button></div>' +
           '<div class="chat-tabs">' +
